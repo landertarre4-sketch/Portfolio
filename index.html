@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lander A. Tarre - Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Montserrat", sans-serif;
+            color: white;
+            position: relative;
+        }
+
+        /* Dark overlay on top of background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url(https://i.imgur.com/HzZ7gW2.jpeg) center/cover fixed;
+            filter: brightness(0.35);
+            z-index: -1;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 9999px;
+            padding: 12px 40px;
+            display: flex;
+            gap: 35px;
+            z-index: 999;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 400;
+            text-transform: uppercase;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 20px rgba(255, 255, 255, 0.6), 0 0 40px rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===== SECTION LAYOUT ===== */
+        /* Every section: big title on left, content centered */
+        .section-wrapper {
+            min-height: 100vh;
+            padding: 120px 6% 80px 6%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 90px;
+            letter-spacing: 6px;
+            color: #000;
+            text-align: left;
+            line-height: 1;
+            margin-bottom: 50px;
+            text-shadow:
+                0 0 8px rgba(255, 255, 255, 1),
+                0 0 20px rgba(255, 255, 255, 0.9),
+                0 0 40px rgba(255, 255, 255, 0.8),
+                0 0 80px rgba(255, 255, 255, 0.5),
+                0 0 120px rgba(220, 220, 255, 0.3);
+        }
+
+        /* Dark panel container for content */
+        .dark-panel {
+            background-color: rgba(0, 0, 0, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 50px;
+        }
+
+        /* ===== HOME ===== */
+        .home {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 6%;
+            padding-top: 80px;
+        }
+
+        .home-sub {
+            font-size: 18px;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .home-name {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 110px;
+            letter-spacing: 5px;
+            line-height: 1;
+            color: #000;
+            text-shadow:
+                0 0 8px rgba(255, 255, 255, 1),
+                0 0 20px rgba(255, 255, 255, 0.9),
+                0 0 40px rgba(255, 255, 255, 0.8),
+                0 0 80px rgba(255, 255, 255, 0.6),
+                0 0 120px rgba(220, 220, 255, 0.4);
+            animation: fadeUp 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .home-tagline {
+            font-size: 18px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.55);
+            margin-top: 20px;
+            letter-spacing: 2px;
+            animation: fadeUp 1s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== ABOUT ===== */
+        .about-content {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .about-img {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            flex-shrink: 0;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .about-text p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 300;
+            border-left: 2px solid rgba(255,255,255,0.3);
+            padding-left: 20px;
+        }
+
+        .about-tags {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background-color: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 9999px;
+            padding: 8px 20px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 1px;
+        }
+
+        /* ===== EDUCATION ===== */
+        .edu-item {
+            border-left: 2px solid rgba(255, 255, 255, 0.3);
+            padding-left: 40px;
+            padding-bottom: 10px;
+        }
+
+        .edu-item h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .edu-item .year {
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .edu-item p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+        }
+
+        /* ===== CERTIFICATE ===== */
+        .cert-grid {
+            display: flex;
+            gap: 10px;
+            height: 420px;
+            overflow: hidden;
+        }
+
+        .cert-grid img {
+            flex: 1;
+            min-width: 0;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: flex 0.5s ease-in-out;
+        }
+
+        .cert-grid img:hover {
+            flex: 5;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-top {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+            margin-bottom: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .contact-info p {
+            color: rgba(255,255,255,0.6);
+            font-size: 15px;
+            font-weight: 300;
+            margin-bottom: 25px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 14px 20px;
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+        }
+
+        .contact-photo {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.15);
+            flex-shrink: 0;
+        }
+
+        /* ===== LOGIN PANEL ===== */
+        .login-panel {
+            background-color: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 40px 50px;
+            width: 100%;
+        }
+
+        .login-panel h3 {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 32px;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .login-fields {
+            display: flex;
+            gap: 20px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .login-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .login-field label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .login-field input {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            height: 45px;
+            padding: 0 18px;
+            color: white;
+            font-size: 15px;
+            font-family: "Montserrat", sans-serif;
+            outline: none;
+            width: 100%;
+        }
+
+        .login-btn {
+            background-color: white;
+            color: black;
+            border: none;
+            border-radius: 10px;
+            height: 45px;
+            padding: 0 40px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            font-family: "Montserrat", sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .forgot {
+            display: block;
+            margin-top: 15px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        /* ===== WORKS ===== */
+        .works-grid {
+            display: flex;
+            gap: 10px;
+            height: 420px;
+            overflow: hidden;
+        }
+
+        .work-box {
+            flex: 1;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: flex 0.5s ease-in-out;
+            min-width: 0;
+        }
+
+        .work-box:hover {
+            flex: 5;
+        }
+
+        .work-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: rgba(0,0,0,0.7);
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <a href="#Home">Home</a>
+        <a href="#About">About</a>
+        <a href="#Education">Education</a>
+        <a href="#Certificate">Certificate</a>
+        <a href="#Works">Works</a>
+        <a href="#Contact">Contact</a>
+    </div>
+
+
+    <!-- HOME -->
+    <div class="home" id="Home">
+        <p class="home-sub">Hello, my name is</p>
+        <h1 class="home-name">LANDER A. TARRE</h1>
+        <p class="home-tagline">Welcome to my website — ICT Programming Student</p>
+    </div>
+
+
+    <!-- ABOUT -->
+    <div class="section-wrapper" id="About">
+        <h2 class="section-title">ABOUT ME</h2>
+        <div class="dark-panel">
+            <div class="about-content">
+                <img src="https://i.imgur.com/pu58wcq.jpeg" alt="Lander A. Tarre" class="about-img">
+                <div class="about-text">
+                    <h2>Hi, I'm Lander.</h2>
+                    <p>
+                        My name is Lander A. Tarre — a curious and determined student who chose to take programming as a path in Senior High School. I stepped into this field with zero background and no idea what to expect, but the moment I wrote my first line of code, something clicked. Since then, I've been driven to keep going, keep learning, and keep building.<br><br>
+                        My goal is straightforward but meaningful: to become a professional programmer who creates things that actually matter. I believe that great software starts with a great mindset, and I'm committed to developing both. Outside of coding, I enjoy online games and sports — activities that sharpen my focus and competitive spirit, qualities I bring into everything I do.<br><br>
+                        I'm fully aware that I'm just getting started, and that's exactly what excites me. Every challenge is a lesson, every project is a step forward. If you're looking for someone who is honest about where they are but relentless about where they're going — that's me.
+                    </p>
+                    <div class="about-tags">
+                        <span class="tag">Lander A. Tarre</span>
+                        <span class="tag"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bad6dbd4dedfc8cedbc8c8df8efaddd7dbd3d694d9d5d7">[email&#160;protected]</a></span>
+                        <span class="tag">SHS San Nicholas III</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- EDUCATION -->
+    <div class="section-wrapper" id="Education">
+        <h2 class="section-title">EDUCATION</h2>
+        <div class="dark-panel">
+            <div class="edu-item">
+                <h2>SHS in San Nicholas III — ICT Programming</h2>
+                <div class="year">2025 — Present</div>
+                <p>
+                    Currently enrolled in the ICT Programming track at SHS San Nicholas III, where I was first introduced to the world of software development. Coming in with absolutely no prior experience, I started from scratch — learning how computers think, how the web works, and how to write code that actually does something.<br><br>
+                    Through hands-on practice and continuous self-study, I've built a growing foundation in HTML and CSS, with a strong curiosity that pushes me to explore beyond what's taught in class. This school is where my programming journey officially began, and I intend to make the most of every opportunity it gives me.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- CERTIFICATE -->
+    <div class="section-wrapper" id="Certificate">
+        <h2 class="section-title">CERTIFICATE</h2>
+        <div class="dark-panel" style="padding: 16px;">
+            <div class="cert-grid">
+                <img src="https://i.imgur.com/uzp2yEn.jpeg" alt="Certificate 1">
+                <img src="https://i.imgur.com/uXVb4xX.jpeg" alt="Certificate 2">
+                <img src="https://i.imgur.com/1om52Pn.jpeg" alt="Certificate 3">
+                <img src="https://i.imgur.com/xj26wrZ.png"  alt="Certificate 4">
+            </div>
+        </div>
+    </div>
+
+
+    <!-- WORKS -->
+    <div class="section-wrapper" id="Works">
+        <h2 class="section-title">WORKS</h2>
+        <div class="dark-panel">
+            <div class="works-grid">
+                <div class="work-box"><img src="https://i.imgur.com/wTaUfg1.jpeg" alt="Work 1"></div>
+                <div class="work-box"><img src="https://i.imgur.com/RztNcQg.png" alt="Work 2"></div>
+                <div class="work-box"><img src="https://i.imgur.com/EP012oh.png" alt="Work 3"></div>
+                <div class="work-box"><img src="https://i.imgur.com/gtP62eT.png" alt="Work 4"></div>
+                <div class="work-box"><img src="https://i.imgur.com/CBNV7DO.png" alt="Work 5"></div>
+                <div class="work-box"><img src="https://i.imgur.com/PzGSVSs.png" alt="Work 6"></div>
+                <div class="work-box"><img src="https://i.imgur.com/HIJHFSS.png" alt="Work 7"></div>
+                <div class="work-box"><img src="https://i.imgur.com/VXfphiD.png" alt="Work 8"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- CONTACT -->
+    <div class="section-wrapper" id="Contact">
+        <h2 class="section-title">CONTACT</h2>
+        <div class="dark-panel">
+
+            <!-- Contact info + photo -->
+            <div class="contact-top">
+                <div class="contact-info">
+                    <h2>Let's Connect</h2>
+                    <p>Whether you want to collaborate on a project, share ideas, or simply reach out — I'm always open to a good conversation. One message is all it takes to start something great.</p>
+
+                    <a href="/cdn-cgi/l/email-protection#5f333e313b3a2d2b3e2d2d3a6b1f38323e3633713c3032" class="contact-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" width="22" height="22">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                        </svg>
+                        <span class="__cf_email__" data-cfemail="8ce0ede2e8e9fef8edfefee9b8ccebe1ede5e0a2efe3e1">[email&#160;protected]</span>
+                    </a>
+
+                    <a href="https://www.facebook.com/lander.arbis.tarre" target="_blank" class="contact-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="22" height="22" viewBox="0 0 50 50" fill="white">
+                        <path d="M 25 3 C 12.861562 3 3 12.861562 3 25 C 3 36.019135 11.127533 45.138355 21.712891 46.728516 L 22.861328 46.902344 L 22.861328 29.566406 L 17.664062 29.566406 L 17.664062 26.046875 L 22.861328 26.046875 L 22.861328 21.373047 C 22.861328 18.494965 23.551973 16.599417 24.695312 15.410156 C 25.838652 14.220896 27.528004 13.621094 29.878906 13.621094 C 31.758714 13.621094 32.490022 13.734993 33.185547 13.820312 L 33.185547 16.701172 L 30.738281 16.701172 C 29.349697 16.701172 28.210449 17.475903 27.619141 18.507812 C 27.027832 19.539724 26.84375 20.771816 26.84375 22.027344 L 26.84375 26.044922 L 32.966797 26.044922 L 32.421875 29.564453 L 26.84375 29.564453 L 26.84375 46.929688 L 27.978516 46.775391 C 38.71434 45.319366 47 36.126845 47 25 C 47 12.861562 37.138438 3 25 3 z"></path>
+                        </svg>
+                        Lander A. Tarre
+                    </a>
+
+                    <a href="tel:09319651267" class="contact-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" width="22" height="22">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 0 0 6 3.75v16.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 20.25V3.75a2.25 2.25 0 0 0-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" />
+                        </svg>
+                        09319651267
+                    </a>
+                </div>
+
+                <img src="https://i.imgur.com/aPPq4uu.jpeg" alt="Lander A. Tarre" class="contact-photo">
+            </div>
+
+            <!-- LOGIN PANEL — full width -->
+            <div class="login-panel">
+                <h3>LOGIN YOUR ACCOUNT</h3>
+                <div class="login-fields">
+                    <div class="login-field">
+                        <label>Username</label>
+                        <input type="text" placeholder="Enter username">
+                    </div>
+                    <div class="login-field">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter password">
+                    </div>
+                    <button class="login-btn">Login</button>
+                </div>
+                <a href="#" class="forgot">Forgot your password?</a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        Copyright © 2025 Lander A. Tarre. All rights reserved.
+    </footer>
+
+</body>
+</html>
